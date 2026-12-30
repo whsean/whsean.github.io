@@ -1,0 +1,11 @@
+<svg class="icon icon-{{ include.name }}" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  {% case include.name %}
+    {% when 'menu' %}<path d="M3 5h18M3 12h18M3 19h18"/>
+    {% when 'moon' %}<path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/>
+    {% when 'sun' %}<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+    {% when 'mail' %}<rect x="2" y="4.5" width="20" height="15" rx="2.3"/><path d="m3 6 9 7 9-7"/>
+    {% when 'document' %}<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6 M8 12h8 M8 16h6"/>
+    {% when 'arrow' %}<path d="M3 12h17m-6-6 6 6-6 6"/>
+    {% when 'external' %}<path d="M5 19 19 5M6 5h13v13"/>
+  {% endcase %}
+</svg>

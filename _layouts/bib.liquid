@@ -1,0 +1,14 @@
+---
+---
+<article class="entry">
+  <h3>{{ entry.title }}</h3>
+  <p>
+    {% for author in entry.author_array %}
+      {% if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first %}<strong>{{ author.first }} {{ author.last }}</strong>{% else %}{{ author.first }} {{ author.last }}{% endif %}{% unless forloop.last %}, {% endunless %}
+    {% endfor %}
+  </p>
+  {% if entry.journal %}<p><em>{{ entry.journal }}</em>, {{ entry.year }}</p>{% endif %}
+  {% if entry.note %}<p class="status">{{ entry.note }}</p>{% endif %}
+  {% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">Read the paper</a>{% endif %}
+  {% if entry.project %}<a class="more-link" href="{{ '/research/' | relative_url }}#{{ entry.project }}">About the project {% include icon.liquid name="arrow" %}</a>{% endif %}
+</article>

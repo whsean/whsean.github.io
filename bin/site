@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+
+# Use a modern Ruby when macOS only exposes its system Ruby.
+if ! ruby -e 'exit(RUBY_VERSION.to_f >= 3.2)' 2>/dev/null; then
+  for dir in /opt/homebrew/opt/ruby@3.4/bin /usr/local/opt/ruby@3.4/bin \
+    "/opt/homebrew/Library/Homebrew/vendor/portable-ruby/$(cat .ruby-version)/bin" \
+    /opt/homebrew/opt/ruby/bin /usr/local/opt/ruby/bin \
+    /opt/homebrew/Library/Homebrew/vendor/portable-ruby/3.4.*/bin; do
+    if [ -x "$dir/ruby" ]; then
+      PATH="$dir:$PATH"
+      break
+    fi
+  done
+fi
+if ! ruby -e 'exit(RUBY_VERSION.to_f >= 3.2)' 2>/dev/null; then
+  echo "Install Ruby 3.4 with Bundler to run this site." >&2
+  exit 1
+fi
+
+export BUNDLE_PATH="$PWD/vendor/bundle"
+export BUNDLE_USER_HOME="$PWD/.bundle"
+bundle check >/dev/null 2>&1 || bundle install
+if [ "$#" -eq 0 ]; then
+  set -- serve --host 127.0.0.1
+fi
+if [ "$1" = offline ]; then
+  bundle exec jekyll build --destination _preview --baseurl ""
+  exec bundle exec ruby bin/offline.rb
+fi
+exec bundle exec jekyll "$@"

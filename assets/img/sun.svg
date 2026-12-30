@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <style>@media (prefers-color-scheme: dark) { .wave { stroke: #6db1aa } }</style>
+  <g fill="none" stroke-width="2.25" stroke-linecap="round">
+    <path stroke="#d8952a" d="M22 3v5m-9.5-2.8 2.2 4.5M5 12l4.2 3m-7.1 6 4.6 1m24.8-16.8-2.2 4.5M39 12l-4.2 3m7.1 6-4.6 1"/>
+    <path fill="#e8a430" d="M10.6 25a11.4 11.4 0 0 1 22.8 0c-10 4-15-3.6-22.8 0"/>
+    <g class="wave" stroke="#1b696d">
+      <path d="M2 29q10-4 20 0t20 0M7 34.3q6-2.3 15 .3t15 .3M14.5 39q3-.4 7.5.9t7.5.6"/>
+    </g>
+  </g>
+</svg>

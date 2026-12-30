@@ -1,0 +1,27 @@
+<header class="site-header">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav class="container" aria-label="Main">
+    <a class="wordmark" href="{{ '/' | relative_url }}">
+      <img src="{{ site.icon | prepend: '/assets/img/' | relative_url }}" alt="" width="40" height="40">
+      {{ site.first_name }} {{ site.last_name }}
+    </a>
+    <button type="button" class="nav-button collapsed" aria-label="Toggle navigation" aria-controls="navbarNav" data-nav-toggle="navbarNav" aria-expanded="false">
+      {% include icon.liquid name="menu" %}
+    </button>
+    <div id="navbarNav">
+      {% assign links = site.pages | where: 'nav', true | sort: 'nav_order' %}
+      {% for link in links %}
+        <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>
+          {{- link.nav_title | default: link.title -}}
+        </a>
+      {% endfor %}
+    </div>
+    {% if site.enable_darkmode %}
+      <button type="button" id="color-mode" aria-label="Dark mode" aria-pressed="false">
+        {% include icon.liquid name="moon" %}
+        {% include icon.liquid name="sun" %}
+      </button>
+    {% endif %}
+  </nav>
+</header>
+<div id="main-content" tabindex="-1"></div>

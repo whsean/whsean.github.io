@@ -1,0 +1,12 @@
+source "https://rubygems.org"
+
+gem "jekyll", "~> 4.4"
+gem "al_folio_core", "1.0.15"
+gem "al_folio_cv", "1.0.2"
+gem "jekyll-scholar", "~> 7.1"
+gem "bigdecimal"
+gem "csv"
+gem "base64"
+gem "observer"
+gem "ostruct"
+gem "webrick"

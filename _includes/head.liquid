@@ -1,0 +1,19 @@
+{% include metadata.liquid %}
+{% if site.url != "" %}<link rel="canonical" href="{{ page.url | absolute_url }}">{% endif %}
+<link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/source-serif-4.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/source-sans-3.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+{% if site.enable_darkmode %}
+  <script src="{{ '/assets/js/color-mode.js' | relative_url }}"></script>
+{% endif %}
+<style>:root { --max-content-width: {{ site.max_width }}; }</style>
+<link rel="stylesheet" href="{{ '/assets/css/tailwind.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<noscript>
+  <style>
+    .site-header button { display: none; }
+    #navbarNav { display: flex; justify-content: space-between; }
+    .wordmark { min-height: 70px; }
+    @media (prefers-color-scheme: dark) { .campus:has(source) img { mix-blend-mode: normal; } }
+  </style>
+</noscript>

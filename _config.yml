@@ -1,0 +1,74 @@
+# Personal details
+title: blank
+first_name: Sean
+middle_name: Wei-Hsiang
+last_name: Sun
+lang: en
+description: >-
+  Sean Wei-Hsiang Sun is a PhD candidate in Biostatistics at the University
+  of Michigan studying ordinal outcomes, prognostic staging, and clinical risk.
+url: ""
+baseurl: ""
+icon: sun.svg
+og_image: /assets/img/campus.webp
+serve_og_meta: true
+footer_text: >-
+  Built with <a href="https://jekyllrb.com/">Jekyll</a> and
+  <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
+max_width: 1100px
+navbar_fixed: false
+footer_fixed: false
+enable_darkmode: true
+
+# al-folio v1 starter settings
+theme: al_folio_core
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio
+    allow_remote_loader: false
+  features:
+    cv:
+      enabled: true
+    distill:
+      enabled: false
+  compat:
+    bootstrap:
+      enabled: false
+      support_window: v1.0-v1.2
+      deprecates_in: v1.3
+      removed_in: v2.0
+
+plugins:
+  - al_folio_core
+  - al_folio_cv
+  - jekyll/scholar
+
+include: ["_pages"]
+exclude: [bin, vendor, Gemfile, Gemfile.lock, LICENSE, README.md]
+markdown: kramdown
+sass:
+  style: compressed
+collections:
+  news:
+    output: false
+    sort_by: order
+  projects:
+    output: false
+    sort_by: importance
+scholar:
+  last_name: [Sun]
+  first_name: [Sean Wei-Hsiang, S. W.-H.]
+  source: /_bibliography/
+  bibliography: papers.bib
+  bibliography_template: bib
+  sort_by: year
+  order: descending
+  style: apa
+  locale: en
