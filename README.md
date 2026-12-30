@@ -23,8 +23,9 @@ The helper uses a modern Ruby on your PATH, falls back to Homebrew Ruby on macOS
 | Name, footer, and theme settings | `_config.yml` |
 | Biography, affiliation, and illustration names | `_pages/about.md` |
 | Email | `_data/socials.yml` |
-| Research summaries and full descriptions | One Markdown file per topic under `_projects/` |
-| News | One Markdown file per item under `_news/`. Lower order numbers appear first. |
+| Research and collaborations | One Markdown file per topic under `_projects/` with `category: doctoral` or `category: collaboration` |
+| Optional illustrated homepage section | Set `show_research_overview` to `true` in `_config.yml` to show only the doctoral projects. |
+| News | Set `announcements.enabled` to `true` in `_pages/about.md` to show News. Items live in `_news/` and appear in ascending order. |
 | Manuscripts with authors | `_bibliography/papers.bib` |
 | Other work in progress and conference presentations | `_pages/publications.md` |
 | Web CV | `_data/cv.yml` |
@@ -33,15 +34,16 @@ The helper uses a modern Ruby on your PATH, falls back to Homebrew Ruby on macOS
 
 The web CV is a summary. Replace the PDF separately when your CV changes. The homepage and CV page share the file path in `_pages/cv.md`. Keep the application documents outside this directory.
 
-The light and dark illustrations are AI-generated impressions of the Michigan campus. The three research diagrams are decorative sketches and contain no patient data. Source Sans 3 and Source Serif 4 are served locally with their SIL Open Font Licenses in `assets/fonts/`. The upstream al-folio license is in `LICENSE`.
+The light and dark illustrations are AI-generated impressions of the Michigan campus. The two research diagrams are decorative sketches and contain no patient data. Source Sans 3 and Source Serif 4 are served locally with their SIL Open Font Licenses in `assets/fonts/`. The upstream al-folio license is in `LICENSE`.
 
 ## Publish when ready
 
-1. Review your email, CV, manuscript status, and the scheduled ENAR poster.
-2. Push only the contents of this `Website` directory to your own GitHub repository. The repository root should contain `_config.yml`, `Gemfile`, and `.github/`. For a personal homepage the usual repository name is `USERNAME.github.io`.
-3. In the repository settings, choose **Pages → Build and deployment → Source → GitHub Actions**.
-4. In **Actions → Publish website**, select **Run workflow** on your default branch. The workflow takes the final URL and path from GitHub Pages, builds the site, and publishes only `_site/`. Use the same manual action for future releases.
+1. In GitHub Desktop, choose **File → Add Local Repository** and select this `Website` folder. It already contains the Git repository. Keep the parent folder and personal documents separate.
+2. Review the files under **Changes**, including the public PDF. Enter a summary such as `Initial academic website` and click **Commit to main**.
+3. Click **Publish repository**. Select the personal account `whsean`, enter `whsean.github.io` as the repository name, and clear **Keep this code private** to publish the source publicly. Click **Publish Repository**.
+4. On GitHub, open [Pages settings](https://github.com/whsean/whsean.github.io/settings/pages). Under **Build and deployment**, select **GitHub Actions** as the source.
+5. Open [Publish website](https://github.com/whsean/whsean.github.io/actions/workflows/pages.yml) in **Actions**, select **Run workflow**, choose `main`, and run it. After deployment, check [the homepage](https://whsean.github.io/) and the link back to it in the downloadable CV.
 
-The workflow does not publish on push. See [GitHub’s Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for details.
+For later updates, commit the changes, click **Push origin**, then repeat step 5. The workflow runs manually. See [GitHub’s Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for details.
 
 For another static host, set `url` to the site origin and `baseurl` to the optional path prefix in `_config.yml`. Run `JEKYLL_ENV=production ./bin/site build` and deploy the contents of `_site/`.

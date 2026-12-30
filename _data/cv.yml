@@ -5,7 +5,7 @@ cv:
         start_date: "2023"
         institution: University of Michigan, Ann Arbor
         highlights:
-          - Expected May 2028. Advised by Philip Boonstra and Menggang Yu.
+          - Expected May 2028. Co-advised by Philip Boonstra and Menggang Yu.
       - degree: MS in Biostatistics
         date: "2025"
         institution: University of Michigan, Ann Arbor
@@ -16,30 +16,39 @@ cv:
         start_date: "2021"
         end_date: "2022"
         institution: University of California, Berkeley
+    Research interests:
+      - bullet: Ordinal regression, risk stratification, causal inference, and survival analysis.
+    Doctoral research:
+      - bullet: "**Penalized threshold-gap regression for ordinal outcomes.** A framework for modeling departures from proportional odds through separate regularization of location and adjacent threshold spacings."
+      - bullet: "**Risk stratification and prognostic staging.** Methodological extensions and statistical properties of the OPERA staging algorithm for sparse patient profiles, with emphasis on stage selection and uncertainty in stage assignments."
     Research experience:
-      - bullet: "**Graduate Student Research Assistant** at the University of Michigan, August 2023–present. I study clinical outcomes and risk prediction with Philip Boonstra."
-      - bullet: "**Student Researcher** at the Institute of Statistical Science, Academia Sinica, July 2020–February 2023. I worked with Frederick Kin Hing Phoa on community detection in networks."
-    Honors and Awards:
+      - title: Graduate Student Research Assistant
+        start_date: "2023"
+        institution: University of Michigan
+        highlights:
+          - Developed mortality prediction models for comparing ECMO centers and evaluated them in a separate cohort. Compared measures of complications and mortality across patient populations.
+          - Conducted analyses for more than 10 industry reports on behalf of the Extracorporeal Life Support Organization.
+      - title: Pediatric obstructive sleep apnea and gastroesophageal reflux disease
+        date: Jan–Apr 2026
+        institution: University of Michigan
+        highlights:
+          - Investigated the association between these conditions in children using regression models and multiple imputation for missing data.
+      - title: Student Researcher
+        start_date: "2020"
+        end_date: "2023"
+        institution: Institute of Statistical Science, Academia Sinica
+        highlights:
+          - Adapted a swarm intelligence algorithm for network community detection and evaluated it on simulated and real-world networks.
+    Selected honors and fellowships:
       - title: Rackham International Student Fellowship
         awarder: University of Michigan
         date: "2026–2027"
       - title: Richard G. Cornell Fellowship
         awarder: University of Michigan Department of Biostatistics
         date: "2024"
-      - title: Institute of Statistical Science Research Scholarship
-        awarder: Academia Sinica
-        date: "2020–2023"
-      - title: Study Abroad Scholarship
-        awarder: Ministry of Education
-        date: "2021"
-      - title: Student Research Scholarship
-        awarder: Ministry of Science and Technology
-        date: "2021"
-      - title: Presidential Award, six semesters
+      - title: Academic Excellence Award, six semesters
         awarder: National Chengchi University
         date: "2018–2021"
-      - title: Lung-Shan Temple Scholarship
-        date: "2019, 2020"
     Academic service:
       - bullet: Student Representative, Biostatistics Admissions Committee, University of Michigan, Fall 2025.
     Computing:

@@ -1,10 +1,11 @@
 ---
 title: Risk stratification
+category: doctoral
 importance: 2
-plot: survival
-description: Identifying groups of patients with similar survival prospects.
+plot: staging
+description: Grouping patients by prognosis and assessing uncertainty in stage assignments.
 ---
 
-Patients with the same prognosis can end up in different stages if a model adjusts incorrectly for other patient characteristics. I study when statistical methods can recover the intended groups despite those errors.
+Staging systems group patients by prognosis. When few patients share a particular combination of risk factors, how confident can we be about the stage assigned to that group?
 
-For binary outcomes, I derived conditions for recovering prognostic groups and tested them in simulations. For survival outcomes, I’m developing a way to define stages using ordered survival curves while allowing hazard ratios to change over time.
+I study **OPERA**, an algorithm for forming ordered prognostic groups. My current work explores how to select the number of stages and quantify uncertainty in stage assignments when some patient profiles are rare.

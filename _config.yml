@@ -6,7 +6,7 @@ last_name: Sun
 lang: en
 description: >-
   Sean Wei-Hsiang Sun is a PhD candidate in Biostatistics at the University
-  of Michigan studying ordinal outcomes, prognostic staging, and clinical risk.
+  of Michigan studying ordinal regression and risk stratification.
 url: ""
 baseurl: ""
 icon: sun.svg
@@ -19,6 +19,7 @@ max_width: 1100px
 navbar_fixed: false
 footer_fixed: false
 enable_darkmode: true
+show_research_overview: false
 
 # al-folio v1 starter settings
 theme: al_folio_core

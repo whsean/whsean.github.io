@@ -1,5 +1,6 @@
 ---
 title: Ordinal regression
+category: doctoral
 importance: 1
 plot: ordinal
 description: Modeling how treatment effects vary across levels of illness severity.

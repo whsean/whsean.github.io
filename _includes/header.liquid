@@ -1,10 +1,7 @@
 <header class="site-header">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="container" aria-label="Main">
-    <a class="wordmark" href="{{ '/' | relative_url }}">
-      <img src="{{ site.icon | prepend: '/assets/img/' | relative_url }}" alt="" width="40" height="40">
-      {{ site.first_name }} {{ site.last_name }}
-    </a>
+    <a class="wordmark" href="{{ '/' | relative_url }}">{{ site.first_name }} {{ site.last_name }}</a>
     <button type="button" class="nav-button collapsed" aria-label="Toggle navigation" aria-controls="navbarNav" data-nav-toggle="navbarNav" aria-expanded="false">
       {% include icon.liquid name="menu" %}
     </button>
