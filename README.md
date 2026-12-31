@@ -36,14 +36,12 @@ The CV page embeds the public PDF. Replace that file to update both the viewer a
 
 The light and dark illustrations are AI-generated impressions of the Michigan campus. The two research diagrams are decorative sketches and contain no patient data. Source Sans 3 and Source Serif 4 are served locally with their SIL Open Font Licenses in `assets/fonts/`. The upstream al-folio license is in `LICENSE`.
 
-## Publish when ready
+## Publish updates
 
-1. In GitHub Desktop, choose **File → Add Local Repository** and select this `Website` folder. It already contains the Git repository. Keep the parent folder and personal documents separate.
-2. Review the files under **Changes**, including the public PDF. Enter a summary such as `Initial academic website` and click **Commit to main**.
-3. Click **Publish repository**. Select the personal account `whsean`, enter `whsean.github.io` as the repository name, and clear **Keep this code private** to publish the source publicly. Click **Publish Repository**.
-4. On GitHub, open [Pages settings](https://github.com/whsean/whsean.github.io/settings/pages). Under **Build and deployment**, select **GitHub Actions** as the source.
-5. Open [Publish website](https://github.com/whsean/whsean.github.io/actions/workflows/pages.yml) in **Actions**, select **Run workflow**, choose `main`, and run it. After deployment, check [the homepage](https://whsean.github.io/) and the link back to it in the downloadable CV.
+1. Edit the files in the `whsean.github.io` repository and review the changes in GitHub Desktop.
+2. Enter a summary, click **Commit to main**, then click **Push origin**.
+3. Each push to `main` starts [Publish website](https://github.com/whsean/whsean.github.io/actions/workflows/pages.yml) automatically. After it succeeds, check [the live site](https://whsean.github.io/).
 
-For later updates, commit the changes, click **Push origin**, then repeat step 5. The workflow runs manually. See [GitHub’s Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for details.
+To redeploy without a new commit, open **Actions → Publish website → Run workflow** and select `main`. Keep the [Pages source](https://github.com/whsean/whsean.github.io/settings/pages) set to **GitHub Actions**.
 
 For another static host, set `url` to the site origin and `baseurl` to the optional path prefix in `_config.yml`. Run `JEKYLL_ENV=production ./bin/site build` and deploy the contents of `_site/`.
