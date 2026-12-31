@@ -3,9 +3,7 @@ title: Risk stratification
 category: doctoral
 importance: 2
 plot: staging
-description: Grouping patients by prognosis and assessing uncertainty in stage assignments.
+description: Studying stage selection and uncertainty in prognostic staging.
 ---
 
-Staging systems group patients by prognosis. When few patients share a particular combination of risk factors, how confident can we be about the stage assigned to that group?
-
-I study **OPERA**, an algorithm for forming ordered prognostic groups. My current work explores how to select the number of stages and quantify uncertainty in stage assignments when some patient profiles are rare.
+We study and extend **OPERA**, an algorithm that groups patients into ordered stages by prognosis. Our work focuses on how to choose among possible groupings and assess uncertainty in stage assignments when few patients share the same combination of risk factors.

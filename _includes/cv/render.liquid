@@ -1,39 +1,17 @@
-{% comment %}Compact RenderCV view, loaded by the al_folio_cv plugin.{% endcomment %}
+{% assign pdf = page.cv_pdf | relative_url %}
 <article class="post cv">
   <header class="post-header section-title">
-    <div>
-      <h1>{{ page.title }}</h1>
-      <p class="post-description">{{ page.description }}</p>
+    <h1>{{ page.title }}</h1>
+    <div class="cv-actions">
+      <a class="more-link" href="{{ pdf }}" target="_blank" rel="noopener" aria-label="Open CV as a PDF in a new tab">
+        Open PDF {% include icon.liquid name="external" %}
+      </a>
+      <a class="more-link" href="{{ pdf }}" download>
+        Download {% include icon.liquid name="download" %}
+      </a>
     </div>
-    <a class="more-link" href="{{ page.cv_pdf | relative_url }}" target="_blank" rel="noopener">
-      View full CV (PDF) {% include icon.liquid name="external" %}
-    </a>
   </header>
-  {% for section in site.data.cv.cv.sections %}
-    {% assign entries = section[1] %}
-    {% if section[0] == 'Education' %}
-      {% assign entries = entries | al_cv_sort_by_date %}
-    {% endif %}
-    <section id="{{ section[0] | slugify }}">
-      <h2>{{ section[0] }}</h2>
-      <ul>
-        {% for entry in entries %}
-          {% if entry.bullet %}
-            <li>{{ entry.bullet | markdownify }}</li>
-          {% else %}
-            <li class="dated">
-              <span class="period">
-                {% if entry.start_date %}{{ entry.start_date }}–{{ entry.end_date | default: 'present' }}{% else %}{{ entry.date }}{% endif %}
-              </span>
-              <div>
-                <strong>{{ entry.degree | default: entry.title }}</strong>
-                {% if entry.institution or entry.awarder %}<p>{{ entry.institution | default: entry.awarder }}</p>{% endif %}
-                {% for item in entry.highlights %}{{ item | markdownify }}{% endfor %}
-              </div>
-            </li>
-          {% endif %}
-        {% endfor %}
-      </ul>
-    </section>
-  {% endfor %}
+  <object class="cv-viewer" type="application/pdf" data="{{ pdf }}#view=FitH&amp;navpanes=0" aria-label="{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }} — Curriculum vitae">
+    <p><a href="{{ pdf }}">Open the PDF</a> to read the full CV on this device.</p>
+  </object>
 </article>

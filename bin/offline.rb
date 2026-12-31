@@ -10,7 +10,12 @@ Dir.chdir("_preview") do
   end)
   Dir.glob("**/*.html").each do |file|
     folder = Pathname(file).dirname
-    html = File.read(file).gsub(%r{(href|src|srcset)="/(?!/)([^"#]*)(#[^"]*)?"}) do
+    # Chrome can open a file URL instead of honoring a download attribute.
+    html = File.read(file).gsub(%r{href="/(assets/pdf/[\w.-]+\.pdf)" download}) do
+      pdf = Pathname(Regexp.last_match(1))
+      %(href="data:application/pdf;base64,#{Base64.strict_encode64(pdf.binread)}" download="#{pdf.basename}")
+    end
+    html = html.gsub(%r{\b(href|src|srcset|data)="/(?!/)([^"#]*)(#[^"]*)?"}) do
       attr, target, fragment = Regexp.last_match.captures
       target += "index.html" if target.empty? || target.end_with?("/")
       local = Pathname(target).relative_path_from(folder)

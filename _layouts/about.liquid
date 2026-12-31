@@ -21,12 +21,7 @@ layout: default
       </div>
     </div>
     {% if page.profile.image %}
-      <picture class="campus">
-        {% if site.enable_darkmode and page.profile.image_dark %}
-          <source media="(prefers-color-scheme: dark)" srcset="{{ page.profile.image_dark | prepend: '/assets/img/' | relative_url }}">
-        {% endif %}
-        <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ page.profile.alt }}" width="1402" height="1122" fetchpriority="high">
-      </picture>
+      <img class="portrait" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ page.profile.alt | escape }}" width="344" height="258" fetchpriority="high">
     {% endif %}
   </div>
 

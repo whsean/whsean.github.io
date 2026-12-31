@@ -4,6 +4,6 @@ category: collaboration
 importance: 3
 ---
 
-For patients receiving extracorporeal membrane oxygenation (ECMO), how likely is a complication? How many complications might a patient experience over time? I used registry data from the Extracorporeal Life Support Organization (ELSO) to compare statistical methods for answering these two questions.
+We studied how the choice of outcome measure affects comparisons of complications and mortality across patients receiving extracorporeal membrane oxygenation (ECMO). Our analyses accounted for time on support, competing risks, and recurrent events.
 
-I also developed mortality models for three clinical populations to support risk-adjusted comparisons across ECMO centers. The models combine gradient-boosted trees with center-level random effects. In a separate retrospective cohort, I evaluated how well the models distinguished patients at higher and lower risk and how closely predicted mortality matched observed mortality.
+To compare mortality across ECMO centers while adjusting for patient risk, we developed models for three patient populations and evaluated their discrimination and calibration in a separate cohort. A manuscript on this work is in preparation.

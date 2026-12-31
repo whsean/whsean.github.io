@@ -21,18 +21,18 @@ The helper uses a modern Ruby on your PATH, falls back to Homebrew Ruby on macOS
 | Content | File |
 | --- | --- |
 | Name, footer, and theme settings | `_config.yml` |
-| Biography, affiliation, and illustration names | `_pages/about.md` |
+| Biography, affiliation, and homepage portrait | `_pages/about.md` |
 | Email | `_data/socials.yml` |
 | Research and collaborations | One Markdown file per topic under `_projects/` with `category: doctoral` or `category: collaboration` |
 | Optional illustrated homepage section | Set `show_research_overview` to `true` in `_config.yml` to show only the doctoral projects. |
 | News | Set `announcements.enabled` to `true` in `_pages/about.md` to show News. Items live in `_news/` and appear in ascending order. |
 | Manuscripts with authors | `_bibliography/papers.bib` |
-| Other work in progress and conference presentations | `_pages/publications.md` |
-| Web CV | `_data/cv.yml` |
-| Public PDF | `assets/pdf/sean-sun-cv.pdf` |
+| Conference presentations | `_pages/publications.md` |
+| CV viewer | `_includes/cv/render.liquid` |
+| Public CV | `assets/pdf/sean-sun-cv.pdf` |
 | Typography, colors, and layout | `assets/css/site.css` |
 
-The web CV is a summary. Replace the PDF separately when your CV changes. The homepage and CV page share the file path in `_pages/cv.md`. Keep the application documents outside this directory.
+The CV page embeds the public PDF. Replace that file to update both the viewer and the homepage download. They share the path in `_pages/cv.md`. Keep the application documents outside this directory.
 
 The light and dark illustrations are AI-generated impressions of the Michigan campus. The two research diagrams are decorative sketches and contain no patient data. Source Sans 3 and Source Serif 4 are served locally with their SIL Open Font Licenses in `assets/fonts/`. The upstream al-folio license is in `LICENSE`.
 

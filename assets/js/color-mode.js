@@ -6,8 +6,6 @@
   const apply = () => {
     root.dataset.theme = preference || (system.matches ? "dark" : "light");
     document.getElementById("color-mode")?.setAttribute("aria-pressed", root.dataset.theme === "dark");
-    const artwork = document.querySelector(".campus source");
-    if (artwork) artwork.media = root.dataset.theme === "dark" ? "all" : "not all";
   };
   apply();
   system.addEventListener("change", apply);

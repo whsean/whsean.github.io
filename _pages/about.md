@@ -8,9 +8,8 @@ subtitle: PhD Candidate in Biostatistics
 affiliation: University of Michigan, Ann Arbor
 department_url: https://sph.umich.edu/biostat/
 profile:
-  image: campus.webp
-  image_dark: campus-night.webp
-  alt: A watercolor of Burton Memorial Tower on the Michigan campus in autumn
+  image: sean-sun.png
+  alt: Sean Sun smiling by the lake with a city skyline in the background
 announcements:
   enabled: false
   limit: 4
